@@ -3,7 +3,7 @@ import { Coins, Clock, Users } from "lucide-react";
 interface StatusPanelProps {
   coins: number;
   streakDays: number;
-  parentActions: { time: string; action: string; by: string; timestamp: number }[];
+  parentActions: { id: string; time: string; action: string; by: string; timestamp: number }[];
 }
 
 export default function StatusPanel({
@@ -33,9 +33,9 @@ export default function StatusPanel({
           <span className="font-medium text-gray-700 text-sm">爸爸妈妈的动态</span>
         </div>
         <div className="space-y-2">
-          {parentActions.slice(0, 3).map((action, index) => (
+          {parentActions.slice(0, 3).map((action) => (
             <div
-              key={index}
+              key={action.id}
               className="flex items-start gap-2 text-sm bg-warm-50 p-2 rounded-xl"
             >
               <span className="text-lg">👨👩</span>

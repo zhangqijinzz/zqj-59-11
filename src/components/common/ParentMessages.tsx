@@ -52,7 +52,7 @@ export default function ParentMessages() {
       }));
 
     const farmItems: ParentMessageItem[] = parentActions.map((a) => ({
-      id: `farm_${a.timestamp}_${a.by}`,
+      id: `farm_${a.id}`,
       type: "farm" as const,
       summary: `${a.action}`,
       by: a.by,
