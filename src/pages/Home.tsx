@@ -3,6 +3,7 @@ import { Bird, Sprout, Shield, Compass, Sparkles, Flame, Gift } from "lucide-rea
 import GooseMascot from "@/components/common/GooseMascot";
 import MoodPicker from "@/components/common/MoodPicker";
 import FeatureCard from "@/components/common/FeatureCard";
+import ParentMessages from "@/components/common/ParentMessages";
 import { useUserStore } from "@/stores/useUserStore";
 
 const GREETINGS = [
@@ -131,6 +132,11 @@ export default function Home() {
         <div className="bg-white/60 backdrop-blur-sm rounded-3xl p-5 sm:p-6 shadow-soft max-w-lg mx-auto">
           <MoodPicker />
         </div>
+      </section>
+
+      {/* 爸爸妈妈的消息 */}
+      <section className="mb-8 sm:mb-10">
+        <ParentMessages />
       </section>
 
       {/* 功能卡片 */}

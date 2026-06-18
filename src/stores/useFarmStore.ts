@@ -19,7 +19,7 @@ interface FarmState {
   plots: FarmPlot[];
   selectedTool: ToolType | null;
   selectedCrop: Crop | null;
-  parentActions: { time: string; action: string; by: string }[];
+  parentActions: { time: string; action: string; by: string; timestamp: number }[];
   selectTool: (tool: ToolType | null) => void;
   selectCrop: (crop: Crop | null) => void;
   plantSeed: (plotId: number, cropId: string) => boolean;
@@ -52,9 +52,9 @@ function savePlots(plots: FarmPlot[]) {
 }
 
 const INITIAL_PARENT_ACTIONS = [
-  { time: "昨天 18:30", action: "给玉米地浇水了", by: "爸爸" },
-  { time: "昨天 09:15", action: "种下了小麦种子", by: "妈妈" },
-  { time: "前天 20:00", action: "收获了胡萝卜", by: "爸爸" },
+  { time: "昨天 18:30", action: "给玉米地浇水了", by: "爸爸", timestamp: Date.now() - 24 * 60 * 60 * 1000 },
+  { time: "昨天 09:15", action: "种下了小麦种子", by: "妈妈", timestamp: Date.now() - 24 * 60 * 60 * 1000 - 9 * 60 * 60 * 1000 },
+  { time: "前天 20:00", action: "收获了胡萝卜", by: "爸爸", timestamp: Date.now() - 48 * 60 * 60 * 1000 },
 ];
 
 export const useFarmStore = create<FarmState>((set, get) => {
@@ -190,9 +190,10 @@ export const useFarmStore = create<FarmState>((set, get) => {
     },
 
     addParentAction: (action, by) => {
-      const now = new Date();
-      const timeStr = `${now.getHours().toString().padStart(2, "0")}:${now.getMinutes().toString().padStart(2, "0")}`;
-      const newActions = [{ time: `今天 ${timeStr}`, action, by }, ...get().parentActions.slice(0, 4)];
+      const now = Date.now();
+      const date = new Date(now);
+      const timeStr = `${date.getHours().toString().padStart(2, "0")}:${date.getMinutes().toString().padStart(2, "0")}`;
+      const newActions = [{ time: `今天 ${timeStr}`, action, by, timestamp: now }, ...get().parentActions.slice(0, 4)];
       set({ parentActions: newActions });
     },
   };

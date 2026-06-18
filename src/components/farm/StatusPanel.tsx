@@ -3,7 +3,7 @@ import { Coins, Clock, Users } from "lucide-react";
 interface StatusPanelProps {
   coins: number;
   streakDays: number;
-  parentActions: { time: string; action: string; by: string }[];
+  parentActions: { time: string; action: string; by: string; timestamp: number }[];
 }
 
 export default function StatusPanel({
